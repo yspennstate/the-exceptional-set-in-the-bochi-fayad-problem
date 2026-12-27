@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable}
+\PassOptionsToPackage{hyphens}{url}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The exceptional set in the Bochi--Fayad problem},pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\pagestyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hyp}{\mathcal H}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\Exc}{\mathcal N}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\lsr}{\check\rho}
+\newcommand{\row}{\mathbf u}
+\newcommand{\col}{\mathbf v}
+
+\title{The exceptional set in the Bochi--Fayad problem}
+
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and
+the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+\texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 2026}
+\ifdefined\pdflinkmargin \pdflinkmargin=0pt\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P,Q$ be real $2\times2$ matrices of determinant one, with $P$ hyperbolic and $Q$ elliptic. The pair resists impurities if products of $P$ and $Q$ with a small enough proportion of factors $Q$ grow exponentially. By our earlier work almost every pair does, while by a result of Bochi and Fayad the pairs that do form a meagre set. We show that the exceptional pairs have Hausdorff dimension five and packing dimension six in the six-dimensional space of pairs. If $P$ is diagonal and $Q=R_\theta C$, with $R_\theta$ a rotation and $C$ fixed, the exceptional angles have Hausdorff dimension zero. We also show that growth at some exponential rate implies growth at every rate below that of the powers of $P$. As a consequence, the continuity points of the lower spectral radius in an open set of pairs studied by Bochi and Morris have Hausdorff dimension seven, in a space of dimension eight.
+\end{abstract}
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{n:hyp}Write $P$ for the first matrix and $Q$ for the second. Let $\Hyp$ and $\Ell$ denote the sets of hyperbolic and of elliptic matrices in $\SL(2,\R)$, that is, those with $|\tr P|>2$ and $|\tr Q|<2$. Let $\|\cdot\|$ be the Euclidean operator norm and $\rho$ the spectral radius. We use a superscript $T$ for transpose. We write $e_1=(1,0)^T$, $I$ for the identity matrix, $\tr$ for the trace and $\diag$ for a diagonal matrix. We write $\R$ for the real numbers, $\Z$ for the integers and $\pi$ for the half-turn in radians. We write $e$ for the base of the natural logarithm. \phantomsection\label{n:logzero}We write $\log$ for the natural logarithm and $\log_2$ for the logarithm to base two. We put $\log 0=-\infty$. \phantomsection\label{n:word}For a finite word $w$ in two letters, $h$ is the number of occurrences of the first letter, $m$ the number of occurrences of the second, and $n=h+m$. The product of the corresponding matrices, in the order of the word, is written $W$. Its entries are $W_{ij}$, with row index $i$ and column index $j$.
+
+\begin{definition}\label{def:resist}
+A pair $(P,Q)\in\Hyp\times\SL(2,\R)$ \emph{resists impurities} if there are $\varepsilon,\delta>0$ and $n_0$ such that every product of $n\ge n_0$ factors from $\{P,Q\}$, with at most $\varepsilon n$ of them equal to $Q$, has norm at least $e^{\delta n}$.
+\end{definition}
+
+Bochi and Fayad asked whether such a pair exists with $Q$ elliptic~\cite[Problem~5.6]{BF06}. Bochi and Morris gave examples in which $Q$ is a rotation through a rational multiple of $\pi$~\cite[Example~6.2 and Section~7.3]{BM15}. The Bochi--Fayad conjecture~\cite[Section~5.3]{BF06}, in the form stated by Bochi and Morris~\cite[Definition~7.1 and Conjecture~7.2]{BM15}, says that the pairs that resist impurities have full Lebesgue measure in $\Hyp\times\Ell$. For a fixed hyperbolic matrix, Fayad and Krikorian~\cite{FK08} and Avila and Roblin~\cite{AR09} proved exponential growth for almost every second matrix under specific sublinear bounds on the number of its occurrences. Allen, Seeger and Unger~\cite{ASU11} studied a model problem. The conjecture is proved in~\cite[Theorem~2.1]{PS26}.
+
+In the sense of category the answer is the opposite one: the resisting pairs are meagre~\cite[Lemma~5.3 and Remark~5.7]{BF06}. \phantomsection\label{n:exc}Let
+\[
+ \Exc=\{(P,Q)\in\Hyp\times\Ell:\ (P,Q)\text{ does not resist impurities}\},\qquad
+ \Exc_P=\{Q:(P,Q)\in\Exc\}.
+\]
+The set $\Exc$ is thus null and residual. Our first result gives its dimensions. \phantomsection\label{n:dim}We write $\dimH$ and $\dimP$ for Hausdorff and packing dimension.
+
+\begin{theorem}\label{thm:pairs}
+The set $\Exc$ is a dense $G_\delta$ subset (a countable intersection of open sets) of the six-dimensional manifold $\Hyp\times\Ell$, with
+\[
+ \dimH\Exc=5,\qquad \dimP\Exc=6 .
+\]
+For every $P\in\Hyp$ the set $\Exc_P$ is a dense $G_\delta$ subset of the three-dimensional manifold $\Ell$, with $\dimH\Exc_P=2$ and $\dimP\Exc_P=3$.
+\end{theorem}
+
+The value six of the packing dimension already follows from the result of Bochi and Fayad, since a residual subset of a manifold has full packing dimension, and the proof of~\cite[Lemma~5.3]{BF06}, which keeps the hyperbolic matrix fixed, gives the value three for each~$P$. The content of the theorem lies in the Hausdorff dimensions.
+
+The lower bound for the Hausdorff dimension has a simple source.\phantomsection\label{n:powers} If $Q$ maps the expanding line of $P$ to its contracting line, then for each positive integer $r$ the product $P^rQP^r$ stays bounded as $r\to\infty$, and the pair does not resist impurities. This is one equation on $(P,Q)$. The same happens if some word in $P$ and $Q$ maps the expanding line to the contracting line, so $\Exc$ contains countably many hypersurfaces (Figure~\ref{fig:curves}). The theorem says that the other exceptional pairs, at which longer and longer words come close to doing so, do not raise the dimension. For the following one-parameter family the exceptional set has Hausdorff dimension zero. \phantomsection\label{n:HB}Let
+\[
+ H=\diag(e^a,e^{-a})\ \ (a>0),\qquad B_x=R_{\pi x}C\ \ (x\in\T=\R/\Z),
+\]
+where $C\in\SL(2,\R)$ and $R_\theta$ is the counterclockwise rotation through $\theta$. Changing the sign of $B_x$ does not affect resistance, so the question is well posed for $x\in\T$.
+
+\begin{theorem}\label{thm:line}
+For every $a>0$ and $C\in\SL(2,\R)$, the set $E(a,C)$ of $x\in\T$ for which $(H,B_x)$ does not resist impurities has Hausdorff dimension zero. In the nonempty open set of those $x$ for which $B_x$ is elliptic it is a dense $G_\delta$, and it has packing dimension one.
+\end{theorem}
+
+The upper bounds in both theorems rest on a criterion for resistance. \phantomsection\label{n:A}Let $P\in\Hyp$, put $a(P)=\log\rho(P)$, and let $\Pi_P$ be the projection onto the expanding line of $P$ along its contracting line. For a word $w$ with product $W$ put
+\begin{equation}\label{eq:A}
+ A_w=\tr(\Pi_PW).
+\end{equation}
+In a basis of eigenvectors of $P$, expanding direction first, $A_w$ is the upper left entry of $W$.
+
+\begin{theorem}\label{thm:equiv}
+Let $P\in\Hyp$, $Q\in\SL(2,\R)$ and $a=a(P)$. In each estimate $K$ is a constant independent of the word. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $(P,Q)$ resists impurities.
+\item[(ii)] There is $K<\infty$ such that $\log\rho(W)\ge ah-Km$ for every word.
+\item[(iii)] There is $K<\infty$ such that $\log|A_w|\ge ah-Km$ for every word.
+\end{enumerate}
+\phantomsection\label{n:gamma}In particular, if $(P,Q)$ resists impurities, then for every $\gamma<a$ there is $\varepsilon>0$ such that every product of $n$ factors with at most $\varepsilon n$ factors $Q$ has spectral radius at least $e^{\gamma n}$.
+\end{theorem}
+
+The last sentence follows from (ii) with $\varepsilon=(a-\gamma)/(a+K)$, for $0<\gamma<a$ and $K\ge0$. So resistance does not depend on the rate: once products with few factors $Q$ grow at some rate, each factor $Q$ costs at most a bounded factor compared with $\rho(P)^h$.
+
+\subsection*{The lower spectral radius}
+\phantomsection\label{n:lsr}For a pair $A=(A_1,A_2)$ in $\GL(2,\R)^2$ let
+\[
+ \lsr(A)=\inf_{n\ge1}\ \min_{i_1,\dots,i_n\in\{1,2\}}\|A_{i_1}\cdots A_{i_n}\|^{1/n}
+\]
+be the lower spectral radius. It is upper semicontinuous, so its continuity points form a residual set. \phantomsection\label{n:U}Bochi and Morris consider it on
+\[
+ \mathcal U=\{(\alpha P,\beta Q):P\in\Hyp,\ Q\in\Ell,\ 0<\alpha<\beta\},
+\]
+an open set in a space of dimension eight, and relate continuity on $\mathcal U$ to resistance~\cite[Proposition~7.1]{BM15}. Morris conjectured that the discontinuity points among all pairs of real $2\times2$ matrices have Hausdorff dimension eight, and proved the lower bound seven~\cite[Conjecture~1.4 and Corollary~1.6]{Mor16}. The value eight follows from~\cite[Theorem~2.1]{PS26}, which gives discontinuity at almost every point of $\mathcal U$. For the continuity points we obtain the following.
+
+\begin{corollary}\label{cor:lsr}
+The set of points of $\mathcal U$ at which $\lsr$ is continuous has Hausdorff dimension seven and packing dimension eight.
+\end{corollary}
+
+The packing dimension eight already follows from the upper semicontinuity of $\lsr$, since the continuity points form a residual set.
+
+\subsection*{Relation to earlier work}
+\phantomsection\label{n:threshold}In~\cite{PS26} it is shown that the angles $x$ at which the best constant $e^K$ in (iii) exceeds $t$ have measure of order $1/t$. This gives a null set of exceptional angles for each $(a,C)$ and, by Fubini's theorem, a null set of pairs. A bound for the measure at each level $t$ does not bound the Hausdorff dimension of the limit set. Here we work with coarser constants and count cells. The argument in~\cite{PS26} already shows that (ii) and (iii) of Theorem~\ref{thm:equiv} are equivalent and that they imply (i). We also use the factorization of $A_w$, the zero count for concatenations and the construction in~\cite{PS26} of alphabets, rejected cells and nested pieces. We include the proofs. The implication from (i) to (ii) and (iii), the dimension bounds and the estimate across parameters in Section~\ref{sec:cells} are new.
+
+\subsection*{How the proof works}
+By Theorem~\ref{thm:equiv} it suffices to prove $\log|A_w|\ge\frac a2h-Km$ for all words at once, away from a small set. As a function of $x$, the entry $A_w$ is a trigonometric polynomial with exactly $m$ zeros on $\T$. Factoring it gives a lower bound in terms of the distances from these zeros. A long word may have many zeros in a short arc, and then it contains many disjoint subwords with a zero there. Each such subword is recorded as a new letter with an increased weight. In most cells the total weight of all letters stays below one, which bounds how often the increase can occur in any one word. The cells where this fails are so few that the points lying in infinitely many of them have dimension at most $d+4/b$, where $d$ is the number of parameters other than $x$ and $b$ is the ratio of consecutive scale exponents. Since $b$ is arbitrary, the dimension is at most $d$.
+
+\phantomsection\label{n:diagram}In Figure~\ref{fig:curves} the integers $g$ and $k$ count the copies of $H$ between successive rotations. The vertical coordinate is $e^{-2a}$.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=11.5cm,y=5.2cm]
+\draw[->] (0,0)--(1.04,0) node[right] {$x$};
+\draw[->] (0,0)--(0,1.08) node[above] {$e^{-2a}$};
+\foreach \u/\l in {0/0,0.25/{\frac14},0.5/{\frac12},0.75/{\frac34},1/1} \draw (\u,0)--(\u,-0.02) node[below] {$\l$};
+\draw (0,1)--(-0.008,1) node[left] {$1$};
+\draw[thin,gray] (0,1)--(1,1);
+\draw[very thick] (0.5,0)--(0.5,1);
+\foreach \g in {0,1,2,3}{
+ \draw[thick,blue!70!black,domain=0.002:1,samples=90,variable=\t] plot ({(0.5-atan((sqrt(\t))^\g)/180)},{\t});
+ \draw[thick,blue!70!black,domain=0.002:1,samples=90,variable=\t] plot ({1-(0.5-atan((sqrt(\t))^\g)/180)},{\t});}
+\foreach \g/\k in {0/0,0/1,1/1,0/2,1/2,2/2}{
+ \draw[red!75!black,dashed,domain=0.002:1,samples=90,variable=\t] plot ({acos(sqrt((\t^\g+\t^\k+\t^\g*\t^\k)/((1+\t^\g)*(1+\t^\k))))/180},{\t});
+ \draw[red!75!black,dashed,domain=0.002:1,samples=90,variable=\t] plot ({1-acos(sqrt((\t^\g+\t^\k+\t^\g*\t^\k)/((1+\t^\g)*(1+\t^\k))))/180},{\t});}
+\end{tikzpicture}
+\caption{Exceptional parameters for $C=I$. The vertical line at $x=1/2$ gives the rotation $B_x$ taking the first axis to the second. The solid curves give the same condition for $B_xH^gB_x$ with $0\le g\le3$. The dashed curves give the solutions away from $x=1/2$ for $B_xH^gB_xH^kB_x$ with $0\le g,k\le2$. On every horizontal line at height in $(0,1)$ the exceptional set is residual and has Hausdorff dimension zero.}\label{fig:curves}
+\end{figure}
+
+\section{Resistance at one rate and at every rate}\label{sec:equiv}
+
+This section proves Theorem~\ref{thm:equiv}. Conjugating $P$ and $Q$ by a matrix whose columns are eigenvectors of $P$ changes norms by a bounded factor and leaves spectral radii and the numbers $A_w$ unchanged, and replacing $P$ by $-P$ changes none of the statements. \phantomsection\label{n:Bnorm}We may therefore take $P=H=\diag(e^a,e^{-a})$ and write $B$ for the second matrix and $L=\|B\|\ge1$. Then $A_w=W_{11}$.
+
+\phantomsection\label{n:repeat}The implication (iii)$\Rightarrow$(ii) follows by applying (iii) to $w^k$, which gives $\|W^k\|\ge|A_{w^k}|\ge e^{k(ah-Km)}$, and taking $k$-th roots. For (ii)$\Rightarrow$(i) we may take $K\ge0$; if $m\le\varepsilon n$ with $\varepsilon=a/(2(a+K))$, then $ah-Km=an-(a+K)m\ge an/2$.
+
+Assume (i). Then there are constants $\kappa,c\ge0$ with
+\begin{equation}\label{eq:star}
+ \log\|W\|\ge\delta n-\kappa m-c\qquad\text{for every word.}
+\end{equation}
+Indeed, take $\kappa=\delta/\varepsilon$ and $c=\delta n_0$. If $m\le\varepsilon n$ and $n\ge n_0$ this is the definition, and otherwise the right side is at most $0\le\log\|W\|$. We show that~\eqref{eq:star} with some $\delta>0$ implies (iii). \phantomsection\label{n:lossconstants}The constants $c_1,c_2,K_1$ below depend on $a,L,\delta,\kappa,c$ only.
+
+\begin{lemma}\label{lem:crude}
+If~\eqref{eq:star} holds, then $A_w\ne0$ and $\log|A_w|\ge-c_1(h+m)$ for every word with $m\ge1$.
+\end{lemma}
+
+\begin{proof}
+Every entry of $W$ is at most $\|W\|\le L^me^{ah}$ in modulus. \phantomsection\label{n:sympad}For an integer $R\ge0$ the matrix $H^RWH^R$ has entries $e^{2aR}W_{11},W_{12},W_{21},e^{-2aR}W_{22}$, so by~\eqref{eq:star}
+\[
+ e^{2aR}|A_w|+3L^me^{ah}\ \ge\ e^{\delta(n+2R)-\kappa m-c}.
+\]
+Let $R$ be the least nonnegative integer with $e^{2\delta R}\ge6L^me^{ah+\kappa m+c}$. Then $e^{2aR}|A_w|\ge3L^me^{ah}\ge1$, and $R$ is at most a constant times $h+m$, because $m\ge1$.
+\end{proof}
+
+Factors $H$ at the two ends of a word contribute exactly $a$ each to $\log|A_w|$. We strip them and consider
+\[
+ w=BH^{g_1}BH^{g_2}\cdots H^{g_{m-1}}B,\qquad g_i\ge0 .
+\]
+\phantomsection\label{n:gaps}The runs $H^{g_i}$, including those with $g_i=0$, are the \emph{gaps} of $w$. Write $U$ and $V$ for the words on either side of a chosen gap. We say that $w=UH^gV$ \emph{splits} at this gap if
+\begin{equation}\label{eq:split}
+ |A_w|\ge\tfrac12e^{ag}|A_UA_V| .
+\end{equation}
+
+\begin{lemma}\label{lem:unsplit}
+Let~\eqref{eq:star} hold. If a stripped word $w$ splits at none of its gaps, then $n\le c_2m$.
+\end{lemma}
+
+\begin{proof}
+\emph{The first row and the first column.} \phantomsection\label{n:gapcoord}At a gap $w=UH^gV$ let $\row=(u_1,u_2)$ be the first row of the product of $U$ and $\col=(v_1,v_2)^T$ the first column of the product of $V$, and put $X=e^{ag}\ge1$. By Lemma~\ref{lem:crude} the numbers $u_1=A_U$ and $v_1=A_V$ are nonzero. Let $\mu=|u_2/u_1|$ and $\nu=|v_2/v_1|$. Since $A_w=Xu_1v_1+X^{-1}u_2v_2$, the failure of~\eqref{eq:split} gives $\mu\nu\ge X^2/2$. Hence
+\begin{equation}\label{eq:two}
+ \Bigl(\frac{\|\row H^g\|}{\|\row\|}\cdot\frac{\|H^g\col\|}{\|\col\|}\Bigr)^2
+ =\frac{X^4+\mu^2+\nu^2+X^{-4}\mu^2\nu^2}{(1+\mu^2)(1+\nu^2)}\le4,
+\end{equation}
+because $(4-X^{-4})\mu^2\nu^2\ge(4-X^{-4})X^4/4=X^4-\frac14$. Follow the first row of the partial products of $w$ from the left and the first column from the right. Each factor $B$ increases either norm by a factor at most $L$, and by~\eqref{eq:two} the two changes at one gap multiply to at most $2$. Therefore
+\begin{equation}\label{eq:rowcol}
+ \|e_1^TW\|\,\|We_1\|\le L^{2m}2^{m-1}=:M .
+\end{equation}
+
+\emph{Padding by powers of $H$.} The numbers $W_{11}^2$, $W_{11}W_{12}$, $W_{11}W_{21}$ and $W_{12}W_{21}$ are at most $M$ in modulus by~\eqref{eq:rowcol}, and $|W_{11}W_{22}|=|1+W_{12}W_{21}|\le2M$. \phantomsection\label{n:padding}Put $\lambda=\frac12\log(2M)$. If necessary transpose $W$ in the entry estimates below and interchange the two padding exponents on returning to $W$. We may thus assume $|W_{21}|\ge|W_{12}|$. Let
+\[
+ T=\frac{\lambda-\log|W_{11}|}a,\qquad \Delta=\frac{\log\max\{e^\lambda, |W_{21}|\}-\lambda}{a}.
+\]
+We have $T\ge0$. If $|W_{21}|\le e^\lambda$, then $\Delta=0$. Otherwise $|W_{11}W_{21}|\le M<e^{2\lambda}$ gives $\Delta\le T$. \phantomsection\label{n:padlengths}With the nonnegative numbers $r=(T+\Delta)/2$ and $s=(T-\Delta)/2$, the entries of $\diag(e^{ar},e^{-ar})W\diag(e^{as},e^{-as})$ have moduli
+\[
+ |W_{11}|e^{aT}=e^\lambda,\qquad |W_{22}|e^{-aT}=|W_{11}W_{22}|e^{-\lambda}\le e^\lambda,\qquad
+ |W_{21}|e^{-a\Delta}\le e^\lambda,\qquad |W_{12}|e^{a\Delta}\le e^\lambda .
+\]
+In the last bound, if $\Delta=0$ then $|W_{12}|\le|W_{21}|\le e^\lambda$, and if $\Delta>0$ then the left side is $|W_{12}W_{21}|e^{-\lambda}$. Rounding $r$ and $s$ up to integers multiplies each entry by at most $e^{2a}$. So there are integers $r,s\ge0$ with $\|H^rWH^s\|\le4e^{\lambda+2a}$. This product still has only $m$ factors $B$, and~\eqref{eq:star} gives
+\[
+ \delta n\le\delta(n+r+s)\le\kappa m+c+\lambda+2a+\log4 .
+\]
+Since $\lambda$ is at most a constant times $m$ and $m\ge1$, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+It remains to derive (iii) from~\eqref{eq:star}. For a power of $H$ there is equality with $K=0$. Let $w$ be a stripped word that splits at none of its gaps. \phantomsection\label{n:Kone}By Lemmas~\ref{lem:crude} and~\ref{lem:unsplit}, $\log|A_w|\ge-c_1c_2m\ge ah-K_1m$ with $K_1=c_1c_2+ac_2$. Cut a general stripped word at gaps where~\eqref{eq:split} holds, again and again, until no part splits. There are at most $m-1$ cuts, and by~\eqref{eq:split} each of them loses at most $\log2$ and gains $ag$ for the gap removed. Adding the bounds for the parts gives $\log|A_w|\ge ah-(K_1+\log2)m$.
+\end{proof}
+
+\begin{corollary}\label{cor:weak}
+Suppose that for some $K_0$ one has $\log|A_w|\ge\frac a2h-K_0m$ for every word. Then $(P,Q)$ resists impurities.
+\end{corollary}
+
+\begin{proof}
+Work in the eigenbasis. Since $\|W\|\ge|A_w|$, \eqref{eq:star} holds with $\delta=a/2$, $\kappa=|K_0|+a/2$ and $c=0$, and it implies (iii).
+\end{proof}
+
+\section{The zeros of one word}\label{sec:zeros}
+
+\phantomsection\label{n:Cnorm}In this section $H$ and $B_x=R_{\pi x}C$ are as in the introduction, $L=\|C\|$, and $A_w(x)$ is the upper left entry of the product $W(x)$ of a word $w$. Signs may change when $x$ increases by one, but $|A_w|$ and the zeros of $A_w$ are well defined on $\T$.
+
+\phantomsection\label{n:lift}For $G\in\SL(2,\R)$ let $F_G$ be an increasing lift to $\R$ of the action of $G$ on directions, measured in half-turns, so that $F_G(v+1)=F_G(v)+1$. Use the lift with $F_{H}(0)=0$ for $H$, and $v\mapsto x+F_C(v)$ for $B_x$. Composing in the order of the product gives lifts $F_w(x,\cdot)$ for all words. Put $\phi_w(x)=F_w(x,0)$, a lift of the direction of $W(x)e_1$. If $m\ge1$, then $\phi_w$ has positive derivative and $\phi_w(x+1)=\phi_w(x)+m$. The zeros of $A_w$ are the points where $\phi_w\in\frac12+\Z$, so there are exactly $m$ of them in $\T$. \phantomsection\label{n:Z}Let $Z_w$ be the set of zeros, empty if $m=0$.
+
+\begin{lemma}\label{lem:product}
+For every word and every $x$,
+\[
+ |A_w(x)|\ge e^{ah}L^{-m}\prod_{r\in Z_w}|\sin\pi(x-r)| .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $m\ge1$. \phantomsection\label{n:Fourier}Let $i$ denote the imaginary unit. Put $z=e^{i\pi x}$, $\xi=(1,-i)^T$ and $\ell=(1,i)^T$. Then $2R_{\pi x}=z\,\xi\ell^T+z^{-1}\overline{\xi\ell^T}$. \phantomsection\label{n:endruns}Write $w=H^{g_0}BH^{g_1}\cdots BH^{g_m}$, where $g_0$ and $g_m$ are the lengths of the initial and final runs of $H$. \phantomsection\label{n:fouriergap}Index the interior gaps by $j=1,\ldots,m-1$. The coefficient $\omega$ of $z^m$ in $A_w$ is
+\[
+ \omega=2^{-m}e^{a(g_0+g_m)}(\ell^TCe_1)\prod_{j=1}^{m-1}(\ell^TCH^{g_j}\xi).
+\]
+\phantomsection\label{n:frobenius}For a real matrix $G$ of determinant one, $|\ell^TG\xi|^2=(G_{11}+G_{22})^2+(G_{12}-G_{21})^2=\|G\|_F^2+2\ge\|G\|^2$, where $\|\cdot\|_F$ is the Hilbert--Schmidt norm. As $\|C^{-1}\|=L$, we have $|\ell^TCH^{g_i}\xi|\ge\|CH^{g_i}\|\ge e^{ag_i}/L$ and $|\ell^TCe_1|=\|Ce_1\|\ge1/L$. So $|\omega|\ge2^{-m}e^{ah}L^{-m}$. Now $z^mA_w$ is a polynomial of degree $m$ in $z^2=e^{2\pi ix}$ with leading coefficient $\omega$ and the $m$ distinct roots $e^{2\pi ir}$, $r\in Z_w$, and $|e^{2\pi ix}-e^{2\pi ir}|=2|\sin\pi(x-r)|$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.97\textwidth]{zeros.pdf}
+\caption{Here $H=\diag(2,\frac12)$ and $C=I$. Left: the lift $\phi_w$ for $w=B_xHB_xH^2B_xB_xHB_x$. It increases by $m=5$, and the five zeros of $A_w$ are where it crosses the half-integers. Right: the largest value of $(ah-\log|A_w|)/j$ over words with $j\le m$ letters $B_x$ and gaps of length at most $5$, for $m=1,2,4$. New peaks appear at the zeros of longer words, and the exceptional angles are those at which the supremum over all words is infinite.}\label{fig:zeros}
+\end{figure}
+
+Figure~\ref{fig:zeros} shows the lift and the zeros for one word, and the effect of the zeros of all short words together.
+
+\phantomsection\label{n:N}For a closed arc $I\subset\T$ of length less than one let $N_w(I)$ be the number of points of $Z_w$ in $I$.
+
+\begin{lemma}\label{lem:cut}
+For any words $u,v$, write $uv$ for their concatenation. For every such arc, $N_{uv}(I)\le N_u(I)+N_v(I)+5$. If $N_w(I)>0$, then $w$ contains at least $N_w(I)/11$ disjoint subwords of consecutive letters, each having a zero in $I$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:whole}If $k\le\phi_v(x)\le k+1$ with $k\in\Z$, then $\phi_{uv}(x)=F_u(x,\phi_v(x))$ lies between $\phi_u(x)+k$ and $\phi_u(x)+k+1$, so $|\phi_{uv}-\phi_u-\phi_v|\le1$. Lift $I$ to an interval in $\R$. The increment of $\phi_{uv}$ over $I$ differs from the sum of those of $\phi_u$ and $\phi_v$ by at most $2$, and each of the three increments differs from the corresponding number of zeros by at most $1$.
+
+For the second statement take the shortest prefix of $w$ with a zero in $I$, remove it, and repeat until the remaining suffix has no zero in $I$. By the first statement, applied before its last letter, each piece has at most $0+1+5$ zeros in $I$. \phantomsection\label{n:prefixnumber}If there are $k$ pieces, then $N_w(I)\le6k+5k$.
+\end{proof}
+
+\section{Cells in which the added weight is too large}\label{sec:cells}
+
+We now let $a$ and $C$ vary as well. \phantomsection\label{n:Y}Let $d\ge0$, let $Y\subset\R^d$ be a compact box, and let $y\mapsto a(y)>0$ and $y\mapsto C(y)\in\SL(2,\R)$ be smooth on a neighborhood of $Y$. For $d=0$ the box is a point. Write $H(y)$, $B_{y,x}=R_{\pi x}C(y)$ and $A_w(y,x)$. The goal of this section and the next is the following statement.
+
+\begin{proposition}\label{prop:main}
+The set of $(y,x)\in Y\times\T$ for which $(H(y),B_{y,x})$ does not resist impurities has Hausdorff dimension at most $d$.
+\end{proposition}
+
+\phantomsection\label{n:motionconstants}The constants $M_1,M_2,M_3$ depend on the family over $Y$ and on the numbers $b$ and $p$ chosen below, but not on words, levels or points.
+
+\begin{lemma}\label{lem:motion}
+Let $w$ have $n$ letters, $m\ge1$ of them $B$. There are $m$ functions on $Y$, with values in $\R$ and Lipschitz constant at most $M_1n$, whose values at $y$ modulo one are the zeros of $A_w(y,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+Factors $H$ at the two ends of $w$ do not affect the zeros, so let $w=BH^{g_1}\cdots BH^{g_m}$ with $g_m=0$. Choose the lifts $F_{C(y)}$ smoothly on the box. \phantomsection\label{n:blocklift}The block $BH^g$ acts by
+\[
+ f_{g,y,x}(v)=x+F_{C(y)}\bigl(F_{H(y)^g}(v)\bigr).
+\]
+\phantomsection\label{n:cclass}The derivative in $a$ of the argument of $(e^{ga}\cos\pi v,e^{-ga}\sin\pi v)$ is at most $g$ in modulus, and the functions $F_{C(y)}(v)-v$ are bounded in $C^1$ on $Y\times\R$ by periodicity. Hence for $y,y'\in Y$ we have $|f_{g,y,x}(v)-f_{g,y',x}(v)|\le M_1(1+g)|y-y'|$ for all $v$. \phantomsection\label{n:sigmamove}Put $\sigma=M_1n|y-y'|$. Since $1+g_i\le n$ for every block,
+\[
+ f_{g_i,y',x-\sigma}\le f_{g_i,y,x}\le f_{g_i,y',x+\sigma}
+\]
+everywhere. These maps are increasing, so the inequalities pass to the compositions, and $\phi_w(y',x-\sigma)\le\phi_w(y,x)\le\phi_w(y',x+\sigma)$. \phantomsection\label{n:branch}Thus the solution $x$ of $\phi_w(y,x)=k+\frac12$ moves by at most $\sigma$ when $y$ is replaced by $y'$. Take $m$ consecutive integers $k$.
+\end{proof}
+
+\subsection*{Scales and marks}
+\phantomsection\label{n:tj}Fix an integer $b\ge8$ and put $t_j=b^j$ for $j\ge0$. At level $j$ divide $\R^d$ into half-open dyadic cubes of side $2^{-t_j}$ and $\T$ into half-open dyadic arcs of length $2^{-t_j}$. A \emph{cell} of level $j$ is a product $\mathfrak q\times J$ of a cube meeting $Y$ and an arc. Let $J^*$ be the closed arc consisting of $J$ and its two neighbors. 
+
+A word $u$ is \phantomsection\label{n:mark} \emph{marked} in the cell $\mathfrak q\times J$ of level $j\ge1$ if
+\begin{equation}\label{eq:mark}
+ |u|\le2^{t_{j-1}}\quad\text{and}\quad A_u(y,\cdot)\text{ has a zero in }J^*\text{ for some }y\in\mathfrak q\cap Y,
+\end{equation}
+where $|u|$ is the number of letters.
+
+\subsection*{Letters}
+\phantomsection\label{n:pq}Let $0<p<1$ and $q=(1-p)/4$. Give the letter $H$ the weight $p$ and the letter $B$ the weight $q$. The weight of a string of letters is the product of the weights. We introduce further letters, each of which records a nonempty string of letters introduced before it, and so expands to a word in $H$ and $B$. Different letters may expand to the same word.
+
+\phantomsection\label{n:alphabet}The alphabet of a cell is defined by induction on the level. At level $0$ it is $\{H,B\}$. A cell of level $j\ge1$ inherits the alphabet of its parent, the cell of level $j-1$ containing it. For each nonempty string $s$ in the inherited alphabet whose expansion is marked in the cell, \emph{offer} a new letter recording $s$, with weight
+\[
+ 2^{t_{j-1}}\cdot\mathrm{weight}(s).
+\]
+There are finitely many offers, since expansions have bounded length and every letter expands to at least one letter $H$ or $B$. If the weights of the offers add up to at most $q2^{-j}$, all offered letters join the alphabet. \phantomsection\label{n:rej}Otherwise the cell is \emph{rejected} and its alphabet is the inherited one.
+
+The total weight of every alphabet is at most $p+q+\sum_{j\ge1}q2^{-j}=p+2q=(1+p)/2<1$. So the sum of the weights of all strings in it, the empty one included, is at most $2/(1-p)$.
+
+\begin{lemma}\label{lem:reject}
+At most $M_32^j2^{d\,t_j+4t_{j-1}}$ cells are rejected at level $j\ge1$. Consequently the set of points $(y,x)$ lying in rejected cells of infinitely many levels has Hausdorff dimension at most $d+4/b$.
+\end{lemma}
+
+\begin{proof}
+Fix a cell of level $j-1$. Its alphabet does not depend on the choice of a child, that is, of a cell of level $j$ inside it. Let $s$ be a string in this alphabet whose expansion $u$ has at most $2^{t_{j-1}}$ letters. Consider the children $\mathfrak q\times J$ with a fixed cube $\mathfrak q$. Over the convex set $\mathfrak q\cap Y$ each of the at most $2^{t_{j-1}}$ functions of Lemma~\ref{lem:motion} for $u$ varies by at most $M_12^{t_{j-1}}\sqrt d\,2^{-t_j}$, so its values meet $J^*$ for at most $M_22^{t_{j-1}}$ arcs $J$. Therefore $u$ is marked in at most $M_22^{2t_{j-1}}$ of these children. There are $2^{d(t_j-t_{j-1})}$ cubes $\mathfrak q$ in the parent. Summing over $s$, the offers made in all children of the given cell have total weight at most
+\[
+ \tfrac{2}{1-p}M_2\,2^{3t_{j-1}}\,2^{d(t_j-t_{j-1})}.
+\]
+Each rejected child accounts for more than $q2^{-j}$ of this, and there are at most a constant times $2^{(d+1)t_{j-1}}$ cells of level $j-1$. This gives the first statement. \phantomsection\label{n:hausdorff}Cells of level $j$ have diameter at most a constant times $2^{-t_j}$, and for $\sigma>d+4/b$ the series
+\[
+ \sum_{j\ge1}2^j2^{dt_j+4t_{j-1}}2^{-\sigma t_j}=\sum_{j\ge1}2^{j-(\sigma-d-4/b)t_j}
+\]
+converges. So the $\sigma$-dimensional Hausdorff measure of the set in question is zero.
+\end{proof}
+
+\section{Counting zeros in all words at once}\label{sec:pack}
+
+Let $(y,x)$ be a point that lies in a rejected cell for finitely many levels only. \phantomsection\label{n:J0}Choose $J_0\ge1$ so that the cells containing the point are not rejected at levels $j\ge J_0$. Let $I_j$ be the arc $J^*$ for the cell of level $j$ containing the point. From now on $A_w$, $N_w$ and $Z_w$ refer to the fixed parameter $y$.
+
+Let $w$ be a word with $n=h+m$ letters. \phantomsection\label{n:piece}By a \emph{piece} of level $j$ we mean an interval of consecutive letter positions in $w$ that spells a word marked in the cell of level $j$ containing $(y,x)$.
+
+\begin{lemma}\label{lem:nested}
+Let a finite family of pieces of levels $j\ge J_0$ be given, disjoint within each level, such that whenever two pieces of levels $j<k$ intersect, the one of level $j$ is contained in the one of level $k$. Then
+\[
+ \sum t_j\le b\,\bigl(h\log_2\tfrac1p+m\log_2\tfrac1q\bigr),
+\]
+where the sum is over the pieces in the family and $j$ is the level of the piece.
+\end{lemma}
+
+\begin{proof}
+Start from $w$ as a string in $H$ and $B$, of weight $p^hq^m$, and treat the family in increasing order of levels, replacing each piece by one letter. A piece of level $k$ contains every piece of lower level that meets it. So after the lower levels are treated, the positions of the piece are spelled by a substring $s$ of the current string, whose letters belong to the alphabet inherited at level $k$. The expansion of $s$ is marked and the cell is not rejected, so there is a letter recording $s$ in the alphabet of the cell. Put this letter in place of $s$. The weight of the string is multiplied by $2^{t_{k-1}}$. The final string has weight at most one, hence $p^hq^m2^{\sum t_{j-1}}\le1$, and $t_j=bt_{j-1}$.
+\end{proof}
+
+The same word may occur in many places in $w$. Each occurrence is replaced separately, and each replacement increases the weight. This is how repeated zeros are counted.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\foreach \i in {1,...,18} \draw (\i-1,0) rectangle (\i,0.7);
+\foreach \i/\l in {1/H,2/B,3/H,4/H,5/B,6/H,7/B,8/H,9/H,10/H,11/B,12/H,13/B,14/B,15/H,16/H,17/B,18/H} \node at (\i-0.5,0.35) {\small $\l$};
+\node[left] at (-0.3,1.4) {level $1$};
+\node[left] at (-0.3,2.3) {level $2$};
+\node[left] at (-0.3,3.2) {level $3$};
+\draw[line width=2.4pt,blue!70!black] (1.1,1.4)--(2.9,1.4) (4.1,1.4)--(5.9,1.4) (12.1,1.4)--(13.9,1.4);
+\draw[line width=1.4pt,red!75!black,dashed] (6.1,1.4)--(8.9,1.4);
+\draw[line width=2.4pt,blue!70!black] (4.1,2.3)--(7.9,2.3) (11.1,2.3)--(13.9,2.3);
+\draw[line width=1.4pt,red!75!black,dashed] (0.1,2.3)--(3.9,2.3);
+\draw[line width=2.4pt,blue!70!black] (3.1,3.2)--(10.9,3.2);
+\draw[gray,thin] (3,0.8)--(3,3.5) (11,0.8)--(11,3.5);
+\end{tikzpicture}
+\caption{Choosing a nested family. Pieces are examined from the highest level down. A dashed piece meets a piece kept at a higher level without being contained in it, and is discarded; it then covers an end of that higher piece. The pieces kept (solid) are replaced by letters from the lowest level up.}\label{fig:nested}
+\end{figure}
+
+\begin{lemma}\label{lem:total}
+There is a constant $D$, depending on the point but not on $w$, such that for every word
+\[
+ \sum_{r\in Z_w}-\log|\sin\pi(x-r)|\le11b(b+1)\log\tfrac1p\cdot h+\tau(J_0)\,n+Dm,
+\]
+where, for integers $J\ge1$, $\tau(J)=11(b-1)\log2\sum_{j\ge J}t_j2^{-t_{j-1}}$. In particular $A_w\ne0$ at this point if $m\ge1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Selection.} \phantomsection\label{n:truncate}Fix $k\ge J_0$. For $J_0\le j\le k$ with $N_w(I_j)>0$ take at least $N_w(I_j)/11$ disjoint subwords as in Lemma~\ref{lem:cut} for the arc $I_j$, and discard those with more than $2^{t_{j-1}}$ letters, of which there are at most $n2^{-t_{j-1}}$. The remaining ones are pieces of level $j$. Now go from level $k$ down to $J_0$ and keep a piece unless it meets a piece kept at a higher level without being contained in it (Figure~\ref{fig:nested}). The pieces kept satisfy the hypothesis of Lemma~\ref{lem:nested}.
+
+\phantomsection\label{n:charged}A discarded piece contains one of the two end positions of some kept piece of a higher level. For given $j<i$, at most two pieces of level $j$ are discarded because of a given kept piece of level $i$, since pieces of level $j$ are disjoint. So the discarded pieces charged to it contribute at most $2\sum_{j<i}t_j\le2t_i/(b-1)$ to the sum of $t_j$ over all pieces. Together with Lemma~\ref{lem:nested},
+\begin{equation}\label{eq:total}
+ \sum_{j=J_0}^kt_jN_w(I_j)\le11\Bigl(\frac{b+1}{b-1}\,b\,\bigl(h\log_2\tfrac1p+m\log_2\tfrac1q\bigr)+n\sum_{j\ge J_0}t_j2^{-t_{j-1}}\Bigr).
+\end{equation}
+The right side does not depend on $k$, so~\eqref{eq:total} holds for the infinite sum. In particular $x\notin Z_w$, since otherwise $N_w(I_j)\ge1$ for all $j$.
+
+\emph{Integration.} \phantomsection\label{n:circdist}Let $r\in Z_w$ and let $\dist(x,r)$ be the distance in $\T$. Then $|\sin\pi(x-r)|\ge2\dist(x,r)$, and $r\in I_j$ if $\dist(x,r)\le2^{-t_j}$. Hence
+\[
+ -\log_2|\sin\pi(x-r)|\le t_{J_0}+\sum_{j\ge J_0:\ r\in I_j}(t_{j+1}-t_j),\qquad t_{j+1}-t_j=(b-1)t_j .
+\]
+Sum over $r$, insert~\eqref{eq:total} and multiply by $\log2$. The terms with $m$ are collected in $Dm$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+\phantomsection\label{n:amin}Let $a_*=\min_Ya>0$. Given $b$, choose $p<1$ with $11b(b+1)\log(1/p)\le a_*/4$, and carry out the construction of Section~\ref{sec:cells} with these $b$ and $p$. Let $(y,x)$ lie in rejected cells of finitely many levels only. Increasing $J_0$ we may assume $\tau(J_0)\le a_*/4$. Lemmas~\ref{lem:product} and~\ref{lem:total} give
+\[
+ \log|A_w|\ge a(y)h-m\log\|C(y)\|-\tfrac{a_*}4h-\tfrac{a_*}4(h+m)-Dm\ge\tfrac{a(y)}2h-K_0m
+\]
+for all words, with $K_0$ independent of the word. By Corollary~\ref{cor:weak} the pair resists impurities. So the set in the proposition is contained in the set of Lemma~\ref{lem:reject}, and its dimension is at most $d+4/b$. Let $b\to\infty$ through the integers.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{lemma}\label{lem:gdelta}
+Let $K(P,Q)\in(-\infty,\infty]$ be the supremum of $(a(P)h-\log|A_w|)/m$ over all words with $m\ge1$, for $(P,Q)\in\Hyp\times\SL(2,\R)$. Then $K$ is lower semicontinuous, and $(P,Q)$ resists impurities if and only if $K(P,Q)<\infty$.
+\end{lemma}
+
+\begin{proof}
+The second statement is Theorem~\ref{thm:equiv}. The projection $\Pi_P$ and the number $a(P)$ depend continuously on $P\in\Hyp$. By~\eqref{eq:A}, for each word the function in the supremum is continuous with values in $(-\infty,\infty]$.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+Let $x_0$ be such that $B_{x_0}=R_{\pi x_0}C$ is elliptic. Every neighborhood of $x_0$ contains a point $x$ such that $B_x$ is elliptic and $(B_x^k)_{11}=0$ for some $k\ge1$. For such $x$ the pair $(H,B_x)$ does not resist impurities.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:rotno}Choose an interval $[x_2,x_3]$ in the neighborhood on which $B_x$ is elliptic. Let $\phi_k(x)$ be $\phi_w(x)$ for the word $w$ consisting of $k$ letters $B$, and let $\varrho(x)=\lim_k\phi_k(x)/k$ be the translation number of the lift of $B_x$. The limit exists and $|\phi_k(x)-k\varrho(x)|\le1$, and $\varrho$ is nondecreasing since every $\phi_k$ is increasing. An elliptic matrix is conjugate to a rotation, so $2|\cos\pi\varrho(x)|=|\tr B_x|$. The function $\tr B_x$ has the form $\eta\cos\pi(x-x_1)$ with $\eta^2=(C_{11}+C_{22})^2+(C_{12}-C_{21})^2=\|C\|_F^2+2>0$, so $|\tr B_x|$ is not constant on $[x_2,x_3]$, and neither is $\varrho$. Hence $\varrho(x_2)<\varrho(x_3)$ and
+\[
+ \phi_k(x_3)-\phi_k(x_2)\ge k(\varrho(x_3)-\varrho(x_2))-2,
+\]
+which exceeds one for large $k$. Then $\phi_k$ takes a value in $\frac12+\Z$ on $[x_2,x_3]$, which is a zero of $(B_x^k)_{11}$. \phantomsection\label{n:rightpower}If $(B_x^k)_{11}=0$, then $H^rB_x^kH^r$ has entries $0,(B_x^k)_{12},(B_x^k)_{21}$ and $e^{-2ar}(B_x^k)_{22}$. It stays bounded as $r\to\infty$, while the proportion of factors $B_x$ tends to zero.
+\end{proof}
+
+\begin{lemma}\label{lem:packing}
+A dense $G_\delta$ subset $G$ of a nonempty open subset $V$ of an $N$-dimensional manifold has packing dimension $N$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:boxcover}In a chart, the packing dimension of $G$ is the infimum, over all countable covers $G\subset\bigcup_iE_i$ by bounded sets, of the supremum of the upper box dimensions of the $E_i$~\cite[Sections~2.3 and~3.5]{Fal14}. By Baire's theorem some closure $\overline{E_i}$ contains $G\cap V'$ for a nonempty open $V'\subset V$. Then $\overline{E_i}\supset V'$. A set and its closure have the same upper box dimension, so that of $E_i$ is $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+The dimension bound is Proposition~\ref{prop:main} with $d=0$. By Lemma~\ref{lem:gdelta} the set $E(a,C)=\bigcap_{i\ge1}\{x:K(H,B_x)>i\}$ is a $G_\delta$. By Lemma~\ref{lem:dense} it is dense in the open set where $B_x$ is elliptic. This set is nonempty because $\tr B_x$ vanishes for some $x$. Lemma~\ref{lem:packing} gives the packing dimension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+\emph{Upper bounds for the Hausdorff dimension.} \phantomsection\label{n:eigenframe}On each of countably many coordinate boxes covering $\Hyp$ choose a matrix $S=S(P)$ of determinant one, smooth in $P$, whose columns are eigenvectors of $P$, the expanding one first. Up to sign, $S^{-1}PS=H$ with $a=a(P)$. Every matrix in $\SL(2,\R)$ is uniquely a rotation times an upper triangular matrix of determinant one with positive diagonal, so $S^{-1}QS=\pm R_{\pi x}C$ with $x\in\T$ and $C$ depending on two real parameters. The three coordinates of $P$ and the two parameters of $C$ form a point $y\in\R^5$, and $(P,Q)$ is locally a smooth function of $(y,x)$ for each choice of signs. The signs and the conjugation do not affect resistance. By Proposition~\ref{prop:main} with $d=5$ and the fact that smooth maps are Lipschitz on compact boxes, $\dimH\Exc\le5$. For a fixed $P$ the two parameters of $C$ remain, $d=2$, and $\dimH\Exc_P\le2$.
+
+\emph{Lower bounds.} In the eigenbasis of $P$ consider
+\begin{equation}\label{eq:surface}
+ Q=\begin{pmatrix}0&\beta\\-1/\beta&\theta\end{pmatrix},\qquad\beta\ne0,\quad|\theta|<2 .
+\end{equation}
+These matrices are elliptic, and $H^rQH^r$ stays bounded as $r\to\infty$. So $\Exc_P$ contains a smooth surface, and $\Exc$ contains a smooth hypersurface in $\Hyp\times\Ell$. Their dimensions are two and five.
+
+\emph{Category and packing dimension.} By Lemma~\ref{lem:gdelta}, $\Exc$ and $\Exc_P$ are $G_\delta$ sets. Given $P\in\Hyp$ and $Q\in\Ell$, write $S^{-1}QS=\pm R_{\pi x_0}C$ and apply Lemma~\ref{lem:dense}: arbitrarily close to $Q$ there are matrices in $\Exc_P$. So both sets are dense, and Lemma~\ref{lem:packing} applies.
+\end{proof}
+
+\begin{remark}
+The zeros of all the functions $A_w$ form a countable subset of $E(a,C)$. A dense $G_\delta$ subset of an interval is uncountable, so there are exceptional angles, uncountably many in every interval on which $B_x$ is elliptic, at which no word maps the expanding line of $H$ to its contracting line.
+\end{remark}
+
+\begin{remark}
+The upper bounds hold for all second matrices. The pairs in $\Hyp\times\SL(2,\R)$ that do not resist impurities have Hausdorff dimension five, and for fixed $P$ the set of such $Q\in\SL(2,\R)$ has Hausdorff dimension two.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lsr}]
+Let $A=(\alpha P,\beta Q)\in\mathcal U$. We claim that $\lsr$ is continuous at $A$ if and only if $(P,Q)\in\Exc$. The argument is close to that of~\cite[Proposition~7.1]{BM15}.
+
+A product of $h$ factors $\alpha P$ and $m$ factors $\beta Q$ has norm $\alpha^h\beta^m\|W\|\ge\alpha^n$, so $\lsr(A)\ge\alpha$. \phantomsection\label{n:excess}If $\lsr(A)=\alpha(1+\eta)$ with $\eta>0$, then $\|W\|\ge(1+\eta)^n(\alpha/\beta)^m$ for every word, and $(P,Q)$ resists impurities. If $(P,Q)$ resists impurities, then $\log\|W\|\ge\max(0,ah-Km)$ with some $K\ge0$ by Theorem~\ref{thm:equiv}, and
+\[
+ \log\lsr(A)-\log\alpha\ge\min_{0\le s\le1}\bigl(s\log(\beta/\alpha)+\max(0,a-(a+K)s)\bigr)>0 .
+\]
+So $(P,Q)\in\Exc$ if and only if $\lsr(A)=\alpha$. The function $\lsr$ is upper semicontinuous, $\alpha=(\det A_1)^{1/2}$ is continuous on $\mathcal U$, and $\lsr\ge\alpha$. Therefore $\lsr$ is continuous wherever $\lsr(A)=\alpha$. By Theorem~\ref{thm:pairs} the set where $\lsr=\alpha$ is dense in $\mathcal U$, so $\lsr$ is discontinuous wherever $\lsr(A)>\alpha$.
+
+The set of continuity points is therefore the image of $\Exc\times V$ for the open cone \phantomsection\label{n:scaleset}$V=\{(\alpha,\beta):0<\alpha<\beta\}$ under the diffeomorphism $(P,Q,\alpha,\beta)\mapsto(\alpha P,\beta Q)$. The set $V$ is a countable union of bounded sets. \phantomsection\label{n:diameter}The product of a set of diameter $r<1$ with a bounded planar set is covered by a constant times $r^{-2}$ sets of diameter at most $3r$, so the product with a bounded planar set raises the Hausdorff dimension by at most two. Hence the dimension is at most seven. It is at least seven because $\Exc$ contains the hypersurface given by~\eqref{eq:surface}. The set is a dense $G_\delta$ in $\mathcal U$, and its packing dimension is eight by Lemma~\ref{lem:packing}.
+\end{proof}
+
+\section{Further questions}\label{sec:questions}
+
+\begin{enumerate}
+\item \emph{A specified angle.} Does the pair
+\[
+ \bigl(\diag(2,1/2),\, R_{\pi(\sqrt{2}-1)}\bigr)
+\]
+resist impurities? Theorem~\ref{thm:line} bounds the dimension of the
+exceptional set. It does not decide membership for a prescribed irrational angle. The examples in~\cite[Example~6.2]{BM15} use rational multiples of $\pi$.
+
+\item \emph{Three dimensions.} \phantomsection\label{n:three}Fix $P_\star=\diag(4,1/2,1/2)$.
+Let $Q$ range over the rotation group $\mathrm{SO}(3)$ of Euclidean
+three-space. What is the Hausdorff dimension of the rotations for which
+$(P_\star,Q)$ fails the growth condition of Definition~\ref{def:resist}?
+
+\phantomsection\label{n:cycle}There is at least a circle of such rotations. Let $Q_0$ cyclically
+permute the three coordinate vectors. For each positive integer $k$,
+\[
+ (P_\star^k Q_0)^3=4^k(1/2)^k(1/2)^k I=I,
+\]
+since every coordinate visits all three positions. The proportion of
+rotations in this word is $1/(k+1)$. Every rotation about the first
+coordinate axis commutes with $P_\star$. Conjugating $Q_0$ by these
+rotations gives a circle of distinct examples, as one sees from the
+image of the first coordinate vector. The argument in Section~\ref{sec:zeros}
+uses the order of directions on the projective line. In this example
+the directions instead lie in the real projective plane.
+\end{enumerate}
+
+\section*{Code and data availability}
+The manuscript and the script \texttt{figure\_zeros.py} for Figure~\ref{fig:zeros} are in the
+\href{https://github.com/yspennstate/the-exceptional-set-in-the-bochi-fayad-problem}{paper repository}.
+The figure illustrates the argument. No proof depends on the plotted values.
+The \href{https://github.com/yspennstate/math-brain-public}{Math Brain methods}
+and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}
+describe the research project.
+
+\section*{Acknowledgments}
+This work was done with Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo} and working inside
+the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources for the research project were provided in part
+by Google Cloud through its education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. Convex Nexus Capital is included in the funding declaration above. Joshua Paik has nothing to disclose.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The problem is due to Bochi and Fayad~\cite{BF06} and Bochi and Morris~\cite{BM15}.
+Joshua Paik proposed studying it in this project. Bochi and Fayad proved the
+category result for resisting pairs, and Bochi and Morris related resistance
+to the lower spectral radius. Our earlier paper~\cite{PS26} proved resistance
+for almost every pair.
+
+OpenAI Codex proved the Hausdorff dimension bounds for
+angles, pairs and second matrices. Sections~\ref{sec:zeros}--\ref{sec:pack},
+the lower bounds and the splitting at gaps in Section~\ref{sec:equiv}
+are based on that work. Two Anthropic Claude agents independently checked the
+proofs and rederived the estimates. Claude Opus 5.5
+proved the implication from (i) to (iii) of Theorem~\ref{thm:equiv}, the dense $G_\delta$ and
+packing dimension statements and Corollary~\ref{cor:lsr}, compared the proofs
+with the literature, drew the figures and wrote the manuscript. OpenAI Codex
+contributed the three-dimensional example and edited the text.
+No proof assistant was used.
+Yitzchak Shmalo directed the work and handles decisions about dissemination.
+The authors are responsible for the mathematical content of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{ASU11} J.~Allen, B.~Seeger and D.~Unger, \emph{On the size of the resonant set for the products of $2\times2$ matrices}, Involve \textbf{4} (2011), no.~2, 157--166; arXiv:1106.2903.
+
+\bibitem{AR09} A.~Avila and T.~Roblin, \emph{Uniform exponential growth for some $\mathrm{SL}(2,\R)$ matrix products}, J. Mod. Dyn. \textbf{3} (2009), no.~4, 549--554.
+
+\bibitem{BF06} J.~Bochi and B.~Fayad, \emph{Dichotomies between uniform hyperbolicity and zero Lyapunov exponents for $\mathrm{SL}(2,\R)$ cocycles}, Bull. Braz. Math. Soc. (N.S.) \textbf{37} (2006), no.~3, 307--349; arXiv:math/0510232.
+
+\bibitem{BM15} J.~Bochi and I.~D.~Morris, \emph{Continuity properties of the lower spectral radius}, Proc. Lond. Math. Soc. (3) \textbf{110} (2015), no.~2, 477--509; arXiv:1309.0319.
+
+\bibitem{Fal14} K.~Falconer, \emph{Fractal geometry: mathematical foundations and applications}, 3rd ed., John Wiley \& Sons, Chichester, 2014.
+
+\bibitem{FK08} B.~Fayad and R.~Krikorian, \emph{Exponential growth of product of matrices in $\mathrm{SL}(2,\R)$}, Nonlinearity \textbf{21} (2008), no.~2, 319--323.
+
+\bibitem{Mor16} I.~D.~Morris, \emph{Generic properties of the lower spectral radius for some low-rank pairs of matrices}, Linear Algebra Appl. \textbf{524} (2017), 35--60. \url{https://doi.org/10.1016/j.laa.2017.02.023}. We cite the numbering in \href{https://arxiv.org/abs/1510.00209}{arXiv:1510.00209}.
+
+\bibitem{PS26} J.~Paik and Y.~Shmalo, \emph{A distribution estimate for the Bochi--Fayad problem and discontinuities of Falconer's formula}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25317678}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}. The source is available at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, software repository, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{longtable}{@{}p{0.16\textwidth}p{0.50\textwidth}p{0.11\textwidth}p{0.10\textwidth}@{}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined}\\ \hline
+\endfirsthead
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined}\\ \hline
+\endhead
+$P$, $Q$ & first and second matrices of the pair & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\SL(2,\R)$ & real $2\times2$ matrices of determinant one & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\Hyp$, $\Ell$ & hyperbolic and elliptic matrices in $\SL(2,\R)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\|\cdot\|$, $\rho$ & Euclidean operator norm and spectral radius & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$e_1$ & first coordinate column & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\tr$, $\diag$ & trace and diagonal matrix & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\R$, $\Z$, $\pi$ & real numbers, integers and a half-turn in radians & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$\log$, $\log_2$ & natural logarithm and logarithm to base two & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:logzero]{p.~\pageref*{n:logzero}}\\
+$\log 0$ & assigned the value $-\infty$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:logzero]{p.~\pageref*{n:logzero}}\\
+$e$ & base of the natural logarithm & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$w$, $W$ & a word in two letters; the product of its matrices & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:word]{p.~\pageref*{n:word}}\\
+$h$, $m$, $n$ & numbers of first letters, of second letters and of all letters in $w$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:word]{p.~\pageref*{n:word}}\\
+$W_{ij}$ & entry in row $i$ and column $j$ of the word product & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:word]{p.~\pageref*{n:word}}\\
+$i$, $j$ & row and column indices of a matrix entry & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:word]{p.~\pageref*{n:word}}\\
+resists impurities & growth of products with a small proportion of the second matrix & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:resist]{p.~\pageref*{def:resist}}\\
+$\varepsilon$, $\delta$, $n_0$ & proportion, rate and length threshold in the definition of resistance & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:resist]{p.~\pageref*{def:resist}}\\
+$\Exc$, $\Exc_P$ & pairs in $\Hyp\times\Ell$ that do not resist impurities; those with first matrix $P$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:exc]{p.~\pageref*{n:exc}}\\
+$\dimH$, $\dimP$ & Hausdorff and packing dimension & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:dim]{p.~\pageref*{n:dim}}\\
+$G_\delta$ & countable intersection of open sets & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:pairs]{p.~\pageref*{thm:pairs}}\\
+$r$ & positive integer exponent of $P$ in $P^rQP^r$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:powers]{p.~\pageref*{n:powers}}\\
+$H$, $a$ & $\diag(e^a,e^{-a})$ with $a>0$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:HB]{p.~\pageref*{n:HB}}\\
+$R_\theta$, $C$ & rotation through $\theta$ and fixed determinant-one matrix & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:HB]{p.~\pageref*{n:HB}}\\
+$R_{\pi x}$ & rotation through $x$ half-turns & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:HB]{p.~\pageref*{n:HB}}\\
+$x$, $B_x$ & angular parameter in half-turns and rotated matrix $R_{\pi x}C$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:HB]{p.~\pageref*{n:HB}}\\
+$\T$ & the circle $\R/\Z$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:HB]{p.~\pageref*{n:HB}}\\
+$I$, $T$ in a superscript & identity matrix in dimension two and the transpose operation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:hyp]{p.~\pageref*{n:hyp}}\\
+$E(a,C)$ & those $x$ for which $(H,B_x)$ does not resist impurities & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:line]{p.~\pageref*{thm:line}}\\
+$g$, $k$ & gap lengths in the two families of curves & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:diagram]{p.~\pageref*{n:diagram}}\\
+$e^{-2a}$ & vertical coordinate in Figure~\ref*{fig:curves} & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:diagram]{p.~\pageref*{n:diagram}}\\
+$a(P)$, $\Pi_P$ & $\log\rho(P)$; projection to the expanding line of $P$ along the contracting line & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:A]{p.~\pageref*{n:A}}\\
+$A_w$ & $\tr(\Pi_PW)$, the upper left entry of $W$ in an eigenbasis of $P$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:A]{p.~\pageref*{eq:A}}\\
+$K$ & loss per factor $Q$ in Theorem~\ref*{thm:equiv} & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:equiv]{p.~\pageref*{thm:equiv}}\\
+$\gamma$ & target exponential rate below $a$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:gamma]{p.~\pageref*{n:gamma}}\\
+$A$, $A_1$, $A_2$ & ordered pair of invertible matrices and its entries & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lsr]{p.~\pageref*{n:lsr}}\\
+$\GL(2,\R)$ & real invertible $2\times2$ matrices & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lsr]{p.~\pageref*{n:lsr}}\\
+$\lsr$ & lower spectral radius & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lsr]{p.~\pageref*{n:lsr}}\\
+$i_1,\ldots,i_n$ & indices choosing the successive matrices in a product & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lsr]{p.~\pageref*{n:lsr}}\\
+$\mathcal U$, $\alpha$, $\beta$ & pairs $(\alpha P,\beta Q)$ with $P\in\Hyp$, $Q\in\Ell$ and $0<\alpha<\beta$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:U]{p.~\pageref*{n:U}}\\
+$t$ & threshold in the earlier distribution estimate & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:threshold]{p.~\pageref*{n:threshold}}\\
+$k$, $w^k$ & number of repetitions and the repeated word & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:repeat]{p.~\pageref*{n:repeat}}\\
+$B$, $L$ & second matrix in the eigenbasis of $P$ and its norm $\|B\|$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:Bnorm]{p.~\pageref*{n:Bnorm}}\\
+$\kappa$, $c$ & constants in the lower bound for $\log\|W\|$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[eq:star]{p.~\pageref*{eq:star}}\\
+$c_1$, $c_2$ & constants in the bounds for one word and for an unsplit word & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:lossconstants]{p.~\pageref*{n:lossconstants}}\\
+$K_1$ & loss $c_1c_2+ac_2$ for an unsplit word & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:Kone]{p.~\pageref*{n:Kone}}\\
+$R$ & integer exponent in the symmetric padding $H^RWH^R$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:sympad]{p.~\pageref*{n:sympad}}\\
+$g$, $g_i$, gap & length of a run of $H$ between two letters $B$, or the run itself & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}}\\
+$U$, $V$ & words before and after a chosen gap & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}}\\
+$A_U$, $A_V$ & expanding entries of the products before and after a gap & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gapcoord]{p.~\pageref*{n:gapcoord}}\\
+splits & $|A_w|$ is at least half of $e^{ag}|A_UA_V|$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[eq:split]{p.~\pageref*{eq:split}}\\
+$\row$, $\col$ & first row and column of the two products at a gap & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gapcoord]{p.~\pageref*{n:gapcoord}}\\
+$u_1$, $u_2$ & coordinates of the first row of the left product & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gapcoord]{p.~\pageref*{n:gapcoord}}\\
+$v_1$, $v_2$ & coordinates of the first column of the right product & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gapcoord]{p.~\pageref*{n:gapcoord}}\\
+$X$, $\mu$, $\nu$ & $e^{ag}$ and the absolute coordinate ratios of $\row$ and $\col$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:gapcoord]{p.~\pageref*{n:gapcoord}}\\
+$M$ & bound $L^{2m}2^{m-1}$ for the product of row and column norms & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[eq:rowcol]{p.~\pageref*{eq:rowcol}}\\
+$\lambda$ & logarithmic threshold $\tfrac12\log(2M)$ for padding & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:padding]{p.~\pageref*{n:padding}}\\
+$T$, $\Delta$ & sum and difference of padding lengths before rounding & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:padding]{p.~\pageref*{n:padding}}\\
+$r$, $s$ & left and right padding exponents, rounded up to integers & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[n:padlengths]{p.~\pageref*{n:padlengths}}\\
+$K_0$ & constant in a bound with rate $a/2$ & \hyperref[sec:equiv]{\S\ref*{sec:equiv}} & \hyperref[cor:weak]{p.~\pageref*{cor:weak}}\\
+$L$ & norm of the fixed matrix $C$ in the rotation family & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:Cnorm]{p.~\pageref*{n:Cnorm}}\\
+$G$, $F_G$ & determinant-one matrix and a lift of its action on directions, in half-turns & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:lift]{p.~\pageref*{n:lift}}\\
+$v$ & real coordinate for a direction in half-turns & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:lift]{p.~\pageref*{n:lift}}\\
+$F_w$, $\phi_w$ & composed lift for $w$ and the lifted direction of $We_1$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:lift]{p.~\pageref*{n:lift}}\\
+$j$ & number of factors $B_x$ in a word in the right panel of Figure~\ref*{fig:zeros} & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[fig:zeros]{p.~\pageref*{fig:zeros}}\\
+$m$ & upper bound on that count in the right panel & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[fig:zeros]{p.~\pageref*{fig:zeros}}\\
+$Z_w$ & zeros of $A_w$ in $\T$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:Z]{p.~\pageref*{n:Z}}\\
+$r$ & angular position of a zero of $A_w$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[lem:product]{p.~\pageref*{lem:product}}\\
+$g_0$, $g_m$ & lengths of the initial and final runs of $H$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:endruns]{p.~\pageref*{n:endruns}}\\
+$z$, $\xi$, $\ell$ & $e^{i\pi x}$ and the columns $(1,-i)^T$ and $(1,i)^T$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:Fourier]{p.~\pageref*{n:Fourier}}\\
+$i$ & imaginary unit in the Fourier expansion & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:Fourier]{p.~\pageref*{n:Fourier}}\\
+$\omega$ & coefficient of $z^m$ in $A_w$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:fouriergap]{p.~\pageref*{n:fouriergap}}\\
+$j$ & index of an interior gap in the product for $\omega$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:fouriergap]{p.~\pageref*{n:fouriergap}}\\
+$\|\cdot\|_F$ & Hilbert--Schmidt norm & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:frobenius]{p.~\pageref*{n:frobenius}}\\
+$I$, $N_w(I)$ & closed arc shorter than the circle and number of zeros there & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:N]{p.~\pageref*{n:N}}\\
+$u$, $v$, $uv$ & two words and their concatenation & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[lem:cut]{p.~\pageref*{lem:cut}}\\
+$k$ & integer locating the lifted direction between $k$ and $k+1$ & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:whole]{p.~\pageref*{n:whole}}\\
+$k$ & number of successive prefixes removed when counting zeros & \hyperref[sec:zeros]{\S\ref*{sec:zeros}} & \hyperref[n:prefixnumber]{p.~\pageref*{n:prefixnumber}}\\
+$Y$, $d$, $y$ & box of parameters, its dimension, a point in it & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$H(y)$, $C(y)$ & diagonal matrix and second factor depending on the parameter $y$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$B_{y,x}$, $A_w(y,x)$ & rotated factor and the upper left entry of the product at $(y,x)$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$M_1$, $M_2$, $M_3$ & bounds for motion, arc counts and rejection counts & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:motionconstants]{p.~\pageref*{n:motionconstants}}\\
+$f_{g,y,x}$ & lift for one block $BH^g$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:blocklift]{p.~\pageref*{n:blocklift}}\\
+$y'$ & second parameter in the same box & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:cclass]{p.~\pageref*{n:cclass}}\\
+$C^1$ & functions with continuous first derivatives & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:cclass]{p.~\pageref*{n:cclass}}\\
+$\sigma$ & shift of $x$ compensating for a change of $y$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:sigmamove]{p.~\pageref*{n:sigmamove}}\\
+$k$ & integer indexing a half-turn level $k+\tfrac12$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:branch]{p.~\pageref*{n:branch}}\\
+$b$, $t_j$ & ratio of scales, an integer at least $8$; $t_j=b^j$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:tj]{p.~\pageref*{n:tj}}\\
+$j$ & level of a dyadic subdivision & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:tj]{p.~\pageref*{n:tj}}\\
+$\mathfrak q\times J$, $J^*$ & cell of a level; the arc $J$ with its two neighbors & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:tj]{p.~\pageref*{n:tj}}\\
+parent, child & containing cell one level earlier and one of its subcells & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:alphabet]{p.~\pageref*{n:alphabet}}\\
+marked, $u$ & word with a nearby zero and a bound on its length & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:mark]{p.~\pageref*{n:mark}}\\
+$|u|$ & number of letters of the word $u$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[eq:mark]{p.~\pageref*{eq:mark}}\\
+weight & product of the assigned letter weights for a string & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:pq]{p.~\pageref*{n:pq}}\\
+$p$, $q$ & weights of $H$ and $B$, with $q=(1-p)/4$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:pq]{p.~\pageref*{n:pq}}\\
+alphabet, $s$ & available letters of a cell and a string of inherited letters & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:alphabet]{p.~\pageref*{n:alphabet}}\\
+offer & new letter proposed in the cell for a marked expansion & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:alphabet]{p.~\pageref*{n:alphabet}}\\
+rejected & cell whose offered letters weigh more than $q2^{-j}$ in total & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:rej]{p.~\pageref*{n:rej}}\\
+$\sigma$ & Hausdorff exponent exceeding $d+4/b$ & \hyperref[sec:cells]{\S\ref*{sec:cells}} & \hyperref[n:hausdorff]{p.~\pageref*{n:hausdorff}}\\
+$J_0$, $I_j$ & level from which the cells of the point are not rejected; the arc $J^*$ at level $j$ & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:J0]{p.~\pageref*{n:J0}}\\
+piece & interval of positions in $w$ spelling a marked word & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:piece]{p.~\pageref*{n:piece}}\\
+$k$ & higher of two levels of intersecting pieces & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[lem:nested]{p.~\pageref*{lem:nested}}\\
+$D$ & coefficient of $m$ in the sum of losses at a fixed point & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[lem:total]{p.~\pageref*{lem:total}}\\
+$\tau(J)$ & tail bound starting at level $J$ & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[lem:total]{p.~\pageref*{lem:total}}\\
+$J$ & first index in the sum defining $\tau(J)$ & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[lem:total]{p.~\pageref*{lem:total}}\\
+$k$ & last level used in a finite selection of pieces & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:truncate]{p.~\pageref*{n:truncate}}\\
+$i$ & level of the kept piece to which discarded pieces are charged & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:charged]{p.~\pageref*{n:charged}}\\
+$\dist(x,r)$ & shorter circular distance from $x$ to a zero $r$ & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:circdist]{p.~\pageref*{n:circdist}}\\
+$a_*$ & minimum of $a$ on $Y$ & \hyperref[sec:pack]{\S\ref*{sec:pack}} & \hyperref[n:amin]{p.~\pageref*{n:amin}}\\
+$K(P,Q)$ & least constant in Theorem~\ref*{thm:equiv}(iii) over words with $m\ge1$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[lem:gdelta]{p.~\pageref*{lem:gdelta}}\\
+$x_0$ & elliptic parameter & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[lem:dense]{p.~\pageref*{lem:dense}}\\
+$k$, $B_x^k$ & positive exponent and the corresponding power of $B_x$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[lem:dense]{p.~\pageref*{lem:dense}}\\
+$x_2$, $x_3$ & endpoints of a nearby interval of elliptic parameters & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:rotno]{p.~\pageref*{n:rotno}}\\
+$\phi_k$, $\varrho$ & lifted direction for $k$ letters $B$ and its translation number & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:rotno]{p.~\pageref*{n:rotno}}\\
+$\eta$, $x_1$ & amplitude and phase of $\tr B_x$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:rotno]{p.~\pageref*{n:rotno}}\\
+$r$ & equal padding lengths in $H^rB_x^kH^r$ and $H^rQH^r$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:rightpower]{p.~\pageref*{n:rightpower}}\\
+$G$, $V$, $N$ & dense countable intersection of open sets, open set and manifold dimension & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[lem:packing]{p.~\pageref*{lem:packing}}\\
+$E_i$, $V'$ & bounded covering sets and an open set in one closure & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:boxcover]{p.~\pageref*{n:boxcover}}\\
+$S(P)$ & eigenvector matrix with expanding direction first & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:eigenframe]{p.~\pageref*{n:eigenframe}}\\
+$\beta$, $\theta$ & upper right entry and trace of the exceptional matrix on the surface & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[eq:surface]{p.~\pageref*{eq:surface}}\\
+$\eta$ & relative excess of $\lsr(A)$ over $\alpha$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:excess]{p.~\pageref*{n:excess}}\\
+$s$ & proportion of second factors in the minimum for $\lsr$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:excess]{p.~\pageref*{n:excess}}\\
+$V$ & open cone of scale pairs $0<\alpha<\beta$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:scaleset]{p.~\pageref*{n:scaleset}}\\
+$r$ & diameter used in the product covering estimate & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[n:diameter]{p.~\pageref*{n:diameter}}\\
+$P_\star$, $Q$ & fixed three-dimensional diagonal matrix and a variable rotation & \hyperref[sec:questions]{\S\ref*{sec:questions}} & \hyperref[n:three]{p.~\pageref*{n:three}}\\
+$\mathrm{SO}(3)$ & real orthogonal matrices of size three and determinant one & \hyperref[sec:questions]{\S\ref*{sec:questions}} & \hyperref[n:three]{p.~\pageref*{n:three}}\\
+$Q_0$, $k$, $I$ & cyclic permutation of coordinates, positive exponent and three-dimensional identity & \hyperref[sec:questions]{\S\ref*{sec:questions}} & \hyperref[n:cycle]{p.~\pageref*{n:cycle}}\\
+\end{longtable}
+
+\end{document}
